@@ -1,0 +1,21 @@
+{
+  "name": "auto-dealer-devops",
+  "version": "1.0.0",
+  "description": "Auto Dealer Vehicle Service Booking Application with CI/CD and Cloud Deployment.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/divyakumarswamy16-cpu/Auto-Dealer-DevOps.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/divyakumarswamy16-cpu/Auto-Dealer-DevOps/issues"
+  },
+  "homepage": "https://github.com/divyakumarswamy16-cpu/Auto-Dealer-DevOps#readme"
+}

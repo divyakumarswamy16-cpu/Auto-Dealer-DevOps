@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Dealer - Service Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Auto Dealer</h1>
+        <p>Vehicle Service Booking & History Tracker</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Book a Vehicle Service</h2>
+
+            <form id="serviceForm">
+                <input type="text" id="ownerName"
+                    placeholder="Owner Name" required>
+
+                <input type="text" id="carName"
+                    placeholder="Vehicle Name" required>
+
+                <input type="text" id="carNumber"
+                    placeholder="Vehicle Number" required>
+
+                <input type="date" id="serviceDate" required>
+
+                <select id="serviceType" required>
+                    <option value="">Select Service</option>
+                    <option value="General Service">General Service</option>
+                    <option value="Oil Change">Oil Change</option>
+                    <option value="Repair">Repair</option>
+                </select>
+
+                <button type="submit">Book Service</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Service History</h2>
+            <div id="serviceHistory">
+                <p>No service records available yet.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
