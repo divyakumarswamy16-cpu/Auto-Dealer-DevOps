@@ -37,6 +37,9 @@ jobs:
       - name: Check backend syntax
         run: node --check server.js
 
+      - name: Run backend tests
+        run: npm test
+
     docker-build:
      name: Build and Push Docker Images
      if: github.event_name == 'push'
