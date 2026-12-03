@@ -40,17 +40,17 @@ jobs:
       - name: Run backend tests
         run: npm test
 
-    docker-build:
-     name: Build and Push Docker Images
-     if: github.event_name == 'push'
-     runs-on: ubuntu-latest
-     needs: backend-check
+  docker-build:
+    name: Build and Push Docker Images
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    needs: backend-check
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Docker Buildx
+      - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@v3
 
       - name: Login to GitHub Container Registry
@@ -60,14 +60,14 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push backend
+      - name: Build and push backend image
         uses: docker/build-push-action@v6
         with:
           context: ./backend
           push: true
           tags: ghcr.io/${{ github.repository_owner }}/auto-dealer-backend:latest
 
-      - name: Build and push frontend
+      - name: Build and push frontend image
         uses: docker/build-push-action@v6
         with:
           context: ./frontend
