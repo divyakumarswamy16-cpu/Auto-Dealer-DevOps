@@ -33,20 +33,24 @@ app.get("/health", (req, res) => {
   });
 });
 
-// Start server
-const startServer = async () => {
-  try {
-    await connectDB();
+// Start server only when this file is run directly
+if (require.main === module) {
+  const startServer = async () => {
+    try {
+      await connectDB();
 
-    app.listen(PORT, () => {
-      console.log("Car routes loaded");
-      console.log("Service routes loaded");
-      console.log(`Server is running on port ${PORT}`);
-    });
-  } catch (error) {
-    console.error("Failed to start server:", error.message);
-    process.exit(1);
-  }
-};
+      app.listen(PORT, () => {
+        console.log("Car routes loaded");
+        console.log("Service routes loaded");
+        console.log(`Server is running on port ${PORT}`);
+      });
+    } catch (error) {
+      console.error("Failed to start server:", error.message);
+      process.exit(1);
+    }
+  };
 
-startServer();
+  startServer();
+}
+
+module.exports = app;
